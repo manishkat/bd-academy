@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Security BD Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, thorough course you return to daily
+   IDEA a printed textbook with plates: chapters, figures with labels, worked examples, review questions
+   PICTURE the course route: 8 module stations that fill in carmine as you finish lessons
+   COLOUR white / night ground, ink, prussian blue for knowledge, carmine for action and progress
+   TYPE Literata display + Literata text
+   LAYOUT home: title + progress over full-width route, then module chapters; lesson: outline left, reading column right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#4a5260,#a7b0bf);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#79b8ff);--line:light-dark(#d8dce3,#2b323d);--soft:light-dark(#f3f5f8,#161b23);--tint:light-dark(#eaf1f8,#14212f);--rtint:light-dark(#fbecee,#2a1519);--ok:light-dark(#1d7a46,#5fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.5vw,36px);font-weight:700}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-top:1.5em}
+h4{font-size:17px;margin:0 0 6px}
+a{color:var(--blue)}
+img{max-width:100%}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);font-size:18px;margin-right:auto}
+.brand span{color:var(--red)}
+.top input{font:16px Literata,serif;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.minimeter{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);white-space:nowrap}
+.minimeter i{display:block;width:90px;height:8px;border-radius:4px;background:var(--tint);overflow:hidden}
+.minimeter i b{display:block;height:100%;background:var(--red)}
+.results{position:absolute;top:100%;right:max(4vw,16px);width:min(440px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:60vh;overflow:auto;display:none}
+.results a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.results a:hover{background:var(--soft)}
+.results small{color:var(--mute)}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--mute);max-width:64ch}
+.herohead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.bigstat{text-align:right}
+.bigstat b{display:block;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--red)}
+.bigstat span{color:var(--mute);font-size:15px}
+.fig{position:relative;min-height:220px;margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Literata,Georgia,serif}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mod{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg)}
+.mod .num{font-size:14px;color:var(--blue);font-weight:600}
+.mod p{color:var(--mute);margin:0 0 10px;font-size:16px}
+.mod ol{list-style:none;margin:0;padding:0}
+.mod li a{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:16px}
+.mod li a:hover{color:var(--blue)}
+.chk{flex:none;width:18px;height:18px;border:2px solid var(--line);border-radius:50%;display:inline-block;transform:translateY(3px)}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.mins{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
+.lessonwrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(20px,4vw,56px);max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.outline{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:15px;padding-right:6px}
+.outline h4{font-size:14px;color:var(--blue);margin:14px 0 4px}
+.outline a{display:flex;gap:8px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--ink);line-height:1.35}
+.outline a.cur{background:var(--tint);font-weight:600}
+.outline .chk{width:14px;height:14px;transform:translateY(2px)}
+.mobileoutline{display:none}
+article{max-width:760px}
+article p,article li{max-width:70ch}
+.meta{color:var(--mute);font-size:15px;margin-bottom:8px}
+.scroll{overflow-x:auto}
+.dg{width:100%;min-width:520px;height:auto;display:block;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--soft)}
+.key{border-left:4px solid var(--blue);background:var(--tint);padding:12px 18px;border-radius:0 8px 8px 0;margin:28px 0 16px}
+.key ul{margin:6px 0 0}
+.try{border-left:4px solid var(--red);background:var(--rtint);padding:12px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+.try p{margin:6px 0 0}
+.terms dt{font-weight:600;margin-top:10px}
+.terms dd{margin:2px 0 0;color:var(--mute)}
+.steps{padding-left:22px}
+.steps li{margin:6px 0}
+.layer{display:grid;grid-template-columns:8.5em repeat(4,minmax(0,1fr));gap:3px;font-size:14px;margin:12px 0}
+.layer div{padding:7px 8px;border-radius:3px}
+.you{background:var(--red);color:#fff}
+.them{background:var(--tint);color:var(--blue)}
+.lh{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0}
+.stats div,.ml div,.anat div,.spin div{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stats b{display:block;font-size:30px;color:var(--red);line-height:1.1}
+.stats span{font-size:14.5px;color:var(--mute)}
+.ml,.spin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.ml b,.spin b{display:block;font-size:26px;color:var(--blue)}
+.ml .top,.spin .top{border-color:var(--red)}
+.ml .top b,.spin .top b{color:var(--red)}
+.ml span,.spin span{font-size:14.5px;color:var(--mute);display:block}
+.spin i{display:block;font-style:normal;font-weight:600}
+.anat{display:grid;gap:6px;margin:12px 0}
+.anat div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px}
+.anat span{color:var(--mute)}
+.reqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.panel ul{margin:0;padding-left:18px;font-size:15.5px}
+.tag{display:inline-block;font-size:14px;padding:2px 9px;border-radius:4px;background:var(--tint);color:var(--blue);margin:0 4px 6px 0}
+.tag.r{background:var(--rtint);color:var(--red)}
+.cad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
+.cad .d{border-left:3px solid var(--blue);padding:4px 8px;font-size:14.5px}
+.cad .d b{display:block;font-size:24px;line-height:1}
+.cad .d.c{border-color:var(--red)}
+.funnel .bar{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0}
+.funnel .fill{background:var(--blue);color:#fff;padding:6px 10px;border-radius:3px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.funnel .fill.hot{background:var(--red)}
+.funnel .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+pre{overflow-x:auto;white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font:14.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0}
+code{overflow-wrap:anywhere;font-size:15px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.copybox{position:relative;margin:10px 0 18px}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font-size:14px;cursor:pointer}
+.note{font-size:14.5px;color:var(--mute)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.vids a{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--ink);min-height:44px}
+.vids a:hover{border-color:var(--blue)}
+.vids small{display:block;color:var(--red);font-size:13px}
+.q{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;min-height:44px;margin:5px 0;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.q button:hover{background:var(--soft)}
+.q button.ok{border-color:var(--ok);background:light-dark(#e7f5ec,#10261a)}
+.q button.no{border-color:var(--red);background:var(--rtint)}
+.why{font-size:15px;color:var(--mute);margin:6px 0 0}
+.done{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:28px;padding-top:20px}
+.done .cta.isdone{background:var(--ok)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}
+.pn a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.pn a small{display:block;color:var(--mute)}
+.pn a.nx{text-align:right}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+@media(max-width:900px){.lessonwrap{grid-template-columns:minmax(0,1fr)}.outline{display:none}.mobileoutline{display:block;margin-bottom:14px}.mobileoutline select{font:16px Literata,serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}.cad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.mods,.reqs{grid-template-columns:minmax(0,1fr)}.ml,.spin{grid-template-columns:repeat(2,minmax(0,1fr))}.herohead{grid-template-columns:minmax(0,1fr)}.bigstat{text-align:left}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600}.layer{grid-template-columns:5.5em repeat(4,minmax(0,1fr));font-size:12.5px}.layer div{padding:6px 4px}.cad{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:0}.pn{grid-template-columns:minmax(0,1fr)}.pn a.nx{text-align:left}.minimeter i{width:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#home">Cloud &amp; Security <span>BD Academy</span></a>
+ <div class="minimeter"><i><b id="mm"></b></i><span id="mmt">0%</span></div>
+ <input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">
+ <div class="results" id="results"></div>
+</header>
+<main id="app"></main>
+<footer class="band"><div class="wrap">A free study course on cloud, cybersecurity and B2B business development for the Australian market. Sources include the Australian Signals Directorate (cyber.gov.au), OAIC, ACMA, AWS and Microsoft documentation. Not affiliated with any vendor or employer. Progress is saved in this browser only.</div></footer>
+
+<script>
+window.L=[];
+window.yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+window.MODS=[
+ {n:1,t:'IT and networking foundations',d:'How business IT is built: infrastructure layers, networks, servers, virtualisation and how IT teams buy.'},
+ {n:2,t:'Cloud computing',d:'Cloud concepts, service models, AWS and Azure core services, Microsoft 365, migration and cost.'},
+ {n:3,t:'Cybersecurity',d:'Threats, identity and Zero Trust, endpoints, data and backup, the Essential Eight, security operations.'},
+ {n:4,t:'The Australian market',d:'Sectors, laws and standards that drive buying, and the rules for your own outreach.'},
+ {n:5,t:'B2B business development',d:'The sales cycle, ideal customer profile, finding decision-makers and qualifying leads.'},
+ {n:6,t:'Outreach and communication',d:'LinkedIn, cold email, phone calls and multi-channel sequences.'},
+ {n:7,t:'Discovery and consulting',d:'SPIN questions, gathering requirements, objections and specialist hand-offs.'},
+ {n:8,t:'CRM, reporting and AI',d:'Pipeline management, metrics, an AI-first workflow and your 12-week plan.'}
+];
+</script>
+<script src="m1.js"></script>
+<script src="m2.js"></script>
+<script src="m3.js"></script>
+<script src="m4.js"></script>
+<script src="m5.js"></script>
+<script src="m6.js"></script>
+<script src="m7.js"></script>
+<script src="m8.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const done=store.get('bda-done',{}),ans=store.get('bda-quiz',{});
+const app=$('#app');
+const byMod=n=>L.filter(l=>l.m===n);
+const pct=()=>Math.round(L.filter(l=>done[l.id]).length/L.length*100);
+const totalMin=L.reduce((a,l)=>a+l.min,0);
+const plain=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+
+const meter=()=>{const p=pct();$('#mm').style.width=p+'%';$('#mmt').textContent=p+'%'};
+
+/* home route picture */
+let ro=null;
+const drawRoute=box=>{
+ const svg=box.querySelector('svg'),W=box.clientWidth,vert=W<640;
+ const H=vert?MODS.length*62+16:250;
+ if(box.style.height!==H+'px')box.style.height=H+'px';
+ let o='';
+ const st=MODS.map(m=>{const ls=byMod(m.n),d=ls.filter(l=>done[l.id]).length;return{...m,d,c:ls.length,first:ls[0]?.id}});
+ if(!vert){
+  const mx=60,y=110,step=(W-2*mx)/(st.length-1);
+  o+=`<line x1="${mx}" y1="${y}" x2="${W-mx}" y2="${y}" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>`;
+  const lastDone=st.reduce((a,s,i)=>s.d===s.c?i:a,-1);
+  if(lastDone>=0)o+=`<line x1="${mx}" y1="${y}" x2="${mx+lastDone*step}" y2="${y}" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/>`;
+  st.forEach((s,i)=>{const x=mx+i*step,f=s.d/s.c,up=i%2===0;
+   o+=`<a href="#${s.first}"><circle cx="${x}" cy="${y}" r="22" fill="var(--bg)" stroke="${f===1?'var(--red)':'var(--blue)'}" stroke-width="4"/>`;
+   if(f>0)o+=`<path d="M${x} ${y} L${x} ${y-22} A22 22 0 ${f>.5?1:0} 1 ${x+22*Math.sin(2*Math.PI*f-1e-6)} ${y-22*Math.cos(2*Math.PI*f-1e-6)} Z" fill="var(--red)" opacity=".85"/>`;
+   o+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${s.n}</text>`;
+   const words=s.t.split(' '),mid=Math.ceil(words.length/2),l1=words.slice(0,mid).join(' '),l2=words.slice(mid).join(' ');
+   const ty=up?y-58:y+52;
+   o+=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--ink)">${esc(l1)}</text><text x="${x}" y="${ty+18}" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--ink)">${esc(l2)}</text>`;
+   o+=`<text x="${x}" y="${up?ty-20:ty+38}" text-anchor="middle" font-size="13" fill="var(--mute)">${s.d}/${s.c} lessons</text></a>`;});
+ }else{
+  const x=28,top=28,step=62;
+  o+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${top+step*(st.length-1)}" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>`;
+  st.forEach((s,i)=>{const y=top+i*step,f=s.d/s.c;
+   o+=`<a href="#${s.first}"><circle cx="${x}" cy="${y}" r="18" fill="${f===1?'var(--red)':'var(--bg)'}" stroke="${f>0?'var(--red)':'var(--blue)'}" stroke-width="4"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="700" fill="${f===1?'#fff':'var(--ink)'}" ${f===1?'stroke="none"':''}>${s.n}</text>`;
+   o+=`<text x="${x+32}" y="${y}" font-size="16" font-weight="600" fill="var(--ink)">${esc(s.t)}</text><text x="${x+32}" y="${y+19}" font-size="13.5" fill="var(--mute)">${s.d} of ${s.c} lessons done</text></a>`;});
+ }
+ svg.innerHTML=o;
+};
+
+const home=()=>{
+ const next=L.find(l=>!done[l.id])||L[0];
+ const n=L.filter(l=>done[l.id]).length;
+ app.innerHTML=`<section class="band"><div class="wrap">
+  <div class="herohead"><div><h1>Learn cloud, cybersecurity and business development for the Australian market</h1>
+  <p class="lead">${MODS.length} modules, ${L.length} lessons, about ${Math.round(totalMin/60)} hours of reading. Each lesson has a diagram or table, an exercise, videos and a short quiz.</p>
+  <a class="cta" href="#${next.id}">${n?'Continue':'Start'}: ${esc(next.t)}</a></div>
+  <div class="bigstat"><b>${pct()}%</b><span>${n} of ${L.length} lessons complete</span></div></div>
+  <div class="fig" id="route" role="img" aria-label="Course route through ${MODS.length} modules showing your progress"><svg></svg></div>
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Modules</h2><div class="mods">${MODS.map(m=>`<div class="mod"><div class="num">Module ${m.n}</div><h3 style="margin-top:4px">${esc(m.t)}</h3><p>${esc(m.d)}</p><ol>${byMod(m.n).map(l=>`<li><a href="#${l.id}"><span class="chk ${done[l.id]?'on':''}"></span>${esc(l.t)}<span class="mins">${l.min} min</span></a></li>`).join('')}</ol></div>`).join('')}</div>
+ <p style="margin-top:20px"><button class="cta ghost" id="resetAll">Reset all progress</button></p></div></section>`;
+ const box=$('#route');if(ro)ro.disconnect();ro=new ResizeObserver(()=>drawRoute(box));ro.observe(box);drawRoute(box);
+ $('#resetAll').addEventListener('click',e=>{const b=e.target;if(b.dataset.c){for(const k in done)delete done[k];for(const k in ans)delete ans[k];store.set('bda-done',done);store.set('bda-quiz',ans);render()}else{b.dataset.c='1';b.textContent='Click again to confirm reset'}});
+};
+
+const lesson=l=>{
+ if(ro){ro.disconnect();ro=null}
+ const i=L.indexOf(l),prev=L[i-1],next=L[i+1],mod=MODS[l.m-1],ln=byMod(l.m).indexOf(l)+1;
+ const outline=MODS.map(m=>`<h4>${m.n}. ${esc(m.t)}</h4>${byMod(m.n).map(x=>`<a href="#${x.id}" class="${x===l?'cur':''}"><span class="chk ${done[x.id]?'on':''}"></span>${esc(x.t)}</a>`).join('')}`).join('');
+ const sel=`<select id="jump" aria-label="Jump to lesson">${MODS.map(m=>`<optgroup label="${m.n}. ${esc(m.t)}">${byMod(m.n).map(x=>`<option value="${x.id}" ${x===l?'selected':''}>${done[x.id]?'✓ ':''}${esc(x.t)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+ const quiz=(l.quiz||[]).map(([q,o,c,w],qi)=>{const k=l.id+qi,a=ans[k];return `<div class="q"><p>${qi+1}. ${esc(q)}</p>${o.map((t,j)=>`<button data-k="${k}" data-o="${j}" data-c="${c}" class="${a===undefined?'':j===c?'ok':j===a?'no':''}">${esc(t)}</button>`).join('')}${a!==undefined?`<p class="why">${a===c?'Correct. ':'Not quite. '}${esc(w)}</p>`:''}</div>`}).join('');
+ app.innerHTML=`<div class="lessonwrap"><nav class="outline" aria-label="Course outline">${outline}</nav><div>
+ <div class="mobileoutline">${sel}</div>
+ <article>
+ <div class="meta">Module ${l.m}: ${esc(mod.t)} · Lesson ${ln} of ${byMod(l.m).length} · ${l.min} min</div>
+ <h1 style="font-size:clamp(30px,4.5vw,44px)">${esc(l.t)}</h1>
+ ${l.body}
+ <h3>Watch and read</h3><div class="vids">${l.vids.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><small>${u.includes('youtube.com/results')?'YouTube search':u.includes('youtube.com/watch')?'YouTube video':'Official resource'}</small>${esc(t)}</a>`).join('')}</div>
+ <h3>Check your understanding</h3>${quiz}
+ <div class="done"><button class="cta ${done[l.id]?'isdone':''}" id="mark">${done[l.id]?'✓ Completed':'Mark lesson complete'}</button><span class="note">${pct()}% of the course complete</span></div>
+ <div class="pn">${prev?`<a href="#${prev.id}"><small>Previous</small>${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="nx" href="#${next.id}"><small>Next</small>${esc(next.t)}</a>`:`<a class="nx" href="#home"><small>Finished</small>Back to course home</a>`}</div>
+ </article></div></div>`;
+ $('#jump').addEventListener('change',e=>location.hash=e.target.value);
+ $('#mark').addEventListener('click',()=>{done[l.id]=!done[l.id];store.set('bda-done',done);const y=scrollY;render();scrollTo(0,y)});
+ app.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(ans[k]!==undefined)return;ans[k]=+b.dataset.o;store.set('bda-quiz',ans);const y=scrollY;render();scrollTo(0,y)}));
+};
+
+const render=()=>{
+ const id=location.hash.slice(1),l=L.find(x=>x.id===id);
+ l?lesson(l):home();meter();
+};
+let lastHash=null;
+const route=()=>{render();if(location.hash!==lastHash){scrollTo(0,0);lastHash=location.hash}};
+addEventListener('hashchange',route);
+
+/* copy buttons */
+app.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const pre=b.nextElementSibling;
+ try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+
+/* search */
+const idx=L.map(l=>({l,txt:(l.t+' '+plain(l.body)).toLowerCase()}));
+const res=$('#results');
+$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){res.style.display='none';return}
+ const hits=idx.filter(x=>x.txt.includes(q)).slice(0,10);
+ res.innerHTML=hits.length?hits.map(({l,txt})=>{const p=txt.indexOf(q),s=Math.max(0,p-40);return `<a href="#${l.id}"><b>${esc(l.t)}</b><br><small>Module ${l.m} · …${esc(txt.slice(s,p+60))}…</small></a>`}).join(''):'<a><small>No lessons match.</small></a>';
+ res.style.display='block'});
+res.addEventListener('click',()=>{res.style.display='none';$('#search').value=''});
+document.addEventListener('click',e=>{if(!e.target.closest('.top'))res.style.display='none'});
+
+route();
+}
+</script>
+</body>
+</html>
